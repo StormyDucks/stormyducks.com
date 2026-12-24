@@ -153,7 +153,7 @@ export function startRain(canvas, hero, art, button) {
       last = performance.now()
       frame = requestAnimationFrame(tick)
     }
-    button.textContent = paused ? 'Start the rain' : 'Pause the rain'
+    button.querySelector('span').textContent = paused ? 'Start the rain' : 'Pause the rain'
   }
 
   hero.addEventListener('pointermove', (e) => {

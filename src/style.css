@@ -54,9 +54,64 @@
 @utility btn-primary {
   @apply bg-accent text-accent-foreground hover:bg-white;
 }
-@utility btn-outline {
-  @apply border-2 border-foreground/40 bg-background/60 hover:border-foreground hover:bg-background;
+/* Illustrated buttons: each one is a small flat drawing with its label on top. */
+.art-btn {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  cursor: pointer;
+  border-radius: 1.5rem;
+  font: 700 1.0625rem / 1.2 var(--font-display);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  transition: transform 0.2s ease-out;
 }
+.art-btn svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.art-btn svg * { transform-box: fill-box; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.art-btn span { position: absolute; display: grid; place-items: center; }
+.art-btn:active { transform: translateY(3px); }
+
+.btn-wave { width: 232px; height: 94px; color: #120f26; }
+.btn-wave span { inset: 54px 8px 6px; }
+.btn-wave .duck { transform-origin: 50% 90%; }
+.btn-wave:is(:hover, :focus-visible) .duck { transform: translate(-6px, -7px) rotate(-9deg); }
+.btn-wave:is(:hover, :focus-visible) .swell { transform: translateY(-6px); }
+
+.btn-umbrella { width: 202px; height: 94px; color: #fff; }
+.btn-umbrella span { inset: 30px 20px 24px; }
+.btn-umbrella .canopy { transform-origin: 50% 100%; }
+.btn-umbrella:is(:hover, :focus-visible) .canopy { transform: translateY(-5px) scale(1.04); }
+.btn-umbrella:is(:hover, :focus-visible) .drops { transform: translate(-3px, 12px); }
+.btn-umbrella:is(:hover, :focus-visible) .late { transition-delay: 0.08s; }
+
+.btn-cat { width: 312px; height: 106px; color: #2a1408; }
+.btn-cat span { inset: 49px 34px 8px 92px; }
+.btn-cat .tail { transform-origin: 0% 100%; }
+.btn-cat .lids { transform-origin: 50% 0%; }
+.btn-cat .ears { transform-origin: 50% 100%; }
+.btn-cat:is(:hover, :focus-visible) .tail { transform: rotate(13deg); }
+.btn-cat:is(:hover, :focus-visible) .lids { transform: scaleY(0.35); }
+.btn-cat:is(:hover, :focus-visible) .ears { transform: translateY(-3px); }
+
+@media (width < 30rem) {
+  .btn-wave { width: 174px; height: 71px; font-size: 0.9375rem; }
+  .btn-wave span { inset: 40px 6px 4px; }
+  .btn-umbrella { width: 150px; height: 70px; font-size: 0.9375rem; }
+  .btn-umbrella span { inset: 22px 8px 16px; }
+}
+
+/* A little wave rolls in under the menu link. */
+.nav-link { position: relative; }
+.nav-link::after {
+  content: '';
+  position: absolute;
+  inset: auto 0.75rem 4px;
+  height: 7px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='7'%3E%3Cpath d='M0 5C5 5 6 2 11 2S17 5 22 5' fill='none' stroke='%23f5b817' stroke-width='2.500'/%3E%3C/svg%3E") repeat-x;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.3s ease-out, background-position 0.6s ease-out;
+}
+.nav-link:is(:hover, :focus-visible)::after { clip-path: inset(0); background-position: 22px 0; }
 
 /* Header: a sticky bar whose lower edge melts into whatever is under it. */
 .site-header::before {

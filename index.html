@@ -28,7 +28,7 @@
           <span class="font-display text-xl font-extrabold tracking-tight sm:text-2xl">Stormy Ducks</span>
         </a>
         <nav aria-label="Main">
-          <a href="#games" class="inline-flex min-h-12 items-center rounded-lg px-3 font-display text-lg font-bold hover:text-accent">Games</a>
+          <a href="#games" class="inline-flex min-h-12 items-center rounded-lg px-3 nav-link font-display text-lg font-bold">Games</a>
         </nav>
       </div>
     </header>
@@ -58,9 +58,37 @@
             <p class="mt-5 max-w-[34ch] text-lg text-muted-foreground lg:text-xl">
               Stormy Duck Studios is a game studio, home of Slash and Style and Lantern Hallows.
             </p>
-            <div class="mt-7 flex flex-wrap gap-3">
-              <a href="#games" class="btn btn-primary">See our games</a>
-              <button id="rain-toggle" type="button" class="btn btn-outline">Pause the rain</button>
+            <div class="mt-4 -ml-1 flex flex-wrap items-end gap-x-2 gap-y-1 sm:gap-x-3 lg:mt-6">
+              <a href="#games" class="art-btn btn-wave">
+                <svg viewBox="0 0 256 104" aria-hidden="true">
+                  <path class="swell" fill="#7657ff" d="M4 60C6 40 24 30 46 34C78 40 92 50 122 42C152 34 170 24 200 32C226 39 252 38 252 58V84H4Z" />
+                  <g class="duck">
+                    <path fill="#f9be1a" d="M172 27C163 32 159 40 161 48C163 56 170 60 180 60H204C216 58 222 48 221 38C220 30 218 24 215 21C213 18 210 19 208 21C204 27 198 29 192 28Z" />
+                    <circle cx="183" cy="17" r="15" fill="#f9be1a" />
+                    <path fill="#e39a0c" d="M190 41C200 43 211 39 215 31C217 43 208 51 198 49C194 48 191 45 190 41Z" />
+                    <path fill="#ee4a5a" d="M162 19C162 16 167 17 170 16C174 13 179 14 183 18C186 19 185 22 183 23C180 29 174 32 170 29C167 28 167 25 166 23C163 23 162 21 162 19Z" />
+                    <path fill="#a81648" d="M169 23C174 24 178 23 182 21C180 26 176 28 173 27C171 27 169 25 169 23Z" />
+                    <circle cx="172" cy="11.500" r="2" fill="#120f26" /><circle cx="185" cy="12" r="2.700" fill="#120f26" />
+                  </g>
+                  <path fill="#4f97ff" d="M4 66C4 52 16 46 34 48C64 51 76 62 106 58C138 54 152 44 184 46C212 48 226 57 240 54C250 52 252 58 252 66V78C252 92 243 100 230 100H26C12 100 4 92 4 78Z" />
+                  <path fill="#9cc6ff" d="M4 66C4 52 16 46 34 48C64 51 76 62 106 58C138 54 152 44 184 46C212 48 226 57 240 54C248 52 251 56 252 62C244 60 238 62 230 61C212 59 204 52 180 51C152 50 138 61 106 63C76 65 62 55 34 53C16 52 8 56 4 66Z" />
+                  <path fill="#2f6fe0" d="M4 80C40 74 66 92 108 90C150 88 176 78 210 84C230 87 244 84 252 78C252 92 243 100 230 100H26C12 100 4 92 4 80Z" />
+                </svg>
+                <span>See our games</span>
+              </a>
+              <button id="rain-toggle" type="button" class="art-btn btn-umbrella">
+                <svg viewBox="0 0 224 104" aria-hidden="true">
+                  <g class="drops"><path fill="#7657ff" d="M24 14C20 24 16 28 16 33A8 8 0 0 0 32 33C32 28 28 24 24 14Z" /><path fill="#4a35c8" d="M24 14C28 24 32 28 32 33A8 8 0 0 1 17 36C24 36 26 26 24 14Z" /></g>
+                  <g class="drops late"><path fill="#7657ff" d="M202 8C198 18 194 22 194 27A8 8 0 0 0 210 27C210 22 206 18 202 8Z" /><path fill="#4a35c8" d="M202 8C206 18 210 22 210 27A8 8 0 0 1 195 30C202 30 204 20 202 8Z" /></g>
+                  <g class="canopy">
+                    <path fill="#6a1038" d="M6 84C16 78 200 78 218 84C208 92 176 92 165 90C152 98 124 98 112 91C100 98 72 98 59 90C48 92 16 92 6 84Z" />
+                    <path fill="#d4194f" d="M6 84C8 44 54 18 112 18C170 18 216 44 218 84C208 72 176 72 165 84C154 72 123 72 112 84C101 72 70 72 59 84C48 72 16 72 6 84Z" />
+                    <path fill="#b01547" d="M112 18C76 22 58 48 59 84C48 72 16 72 6 84C8 44 54 18 112 18ZM112 18C148 22 166 48 165 84C154 72 123 72 112 84Z" />
+                    <circle cx="112" cy="15" r="6" fill="#ee2560" />
+                  </g>
+                </svg>
+                <span>Pause the rain</span>
+              </button>
             </div>
           </div>
         </div>
@@ -72,7 +100,26 @@
           <div class="mx-auto w-full max-w-[1400px] px-4 pt-7 pb-12 sm:px-8 lg:py-0">
             <div class="lg:max-w-[34%]">
               <h2 class="text-[clamp(2.6rem,5.6vw,5.6rem)] leading-[1.02]">Slash and Style</h2>
-              <a href="https://www.slashandstyle.com" class="btn mt-6 bg-background text-foreground hover:bg-white hover:text-background lg:mt-8">Visit Slash and Style</a>
+              <a href="https://www.slashandstyle.com" class="art-btn btn-cat mt-4 lg:mt-6">
+                <svg viewBox="0 0 330 112" aria-hidden="true" stroke="#43230f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+                  <path class="tail" fill="#f0943a" d="M284 88C306 88 312 70 308 50C305 34 306 22 314 18C322 15 326 24 322 30C317 38 325 48 324 66C323 90 306 104 282 104Z" />
+                  <path fill="#f0943a" d="M52 42C120 36 220 36 268 42C292 45 302 60 302 78C302 96 292 106 272 106H56Z" />
+                  <path fill="#c95a1f" stroke="none" d="M122 40H136L130 53ZM160 39H174L168 51ZM198 39H212L206 51ZM236 40H250L246 53ZM300 66L286 71L302 78Z" />
+                  <path fill="#ffe0ac" d="M96 106C96 97 118 97 118 106ZM250 106C250 97 272 97 272 106Z" />
+                  <path class="ears" fill="#f0943a" d="M17 44L18 12C19 8 23 8 26 11L44 29ZM85 44L84 12C83 8 79 8 76 11L58 29Z" />
+                  <path fill="#f4a3a0" stroke="none" d="M23 32L23 18L34 28ZM79 32L79 18L68 28Z" />
+                  <path fill="#f0943a" d="M51 27C76 27 92 42 94 66C96 92 80 106 51 106C22 106 6 92 8 66C10 42 26 27 51 27Z" />
+                  <path fill="#c95a1f" stroke="none" d="M41 29H46L44 41ZM49 28H54L51 43ZM57 29H62L59 41Z" />
+                  <path fill="#ffe0ac" stroke="none" d="M51 70C64 66 76 74 74 88C72 100 62 104.500 51 104.500C40 104.500 30 100 28 88C26 74 38 66 51 70Z" />
+                  <path fill="#fff" stroke-width="2" d="M22 58H45C45 68 40 71 34 71C27 71 22 67 22 58ZM57 58H80C80 67 75 71 68 71C62 71 57 68 57 58Z" />
+                  <circle cx="35" cy="62.500" r="4.500" fill="#43230f" stroke="none" /><circle cx="67" cy="62.500" r="4.500" fill="#43230f" stroke="none" />
+                  <path class="lids" fill="#f0943a" stroke-width="2.500" d="M20 60C22 48 44 48 47 60ZM55 60C58 48 80 48 82 60Z" />
+                  <path fill="#e8788a" stroke-width="2" d="M47 74H55L51 79Z" />
+                  <path fill="none" stroke-width="2.500" d="M51 79C51 87 41 88 39 82M51 79C51 87 61 88 63 82" />
+                  <path fill="none" stroke-width="1.500" d="M20 78L3 75M20 83L4 87M82 78L99 75M82 83L98 87" />
+                </svg>
+                <span>Visit Slash and Style</span>
+              </a>
             </div>
           </div>
         </article>
