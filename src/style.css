@@ -1,0 +1,72 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/unbounded';
+@import '@fontsource-variable/outfit';
+
+/* shadcn/ui token names, filled with the logo palette. */
+:root {
+  color-scheme: dark;
+  --radius: 1rem;
+  --background: #120f26;
+  --foreground: #f4f1ff;
+  --card: #1e2a5e;
+  --card-foreground: #f4f1ff;
+  --primary: #ee2560;
+  --primary-foreground: #120f26;
+  --secondary: #1e2a5e;
+  --secondary-foreground: #f4f1ff;
+  --muted-foreground: #b9bbdf;
+  --accent: #f5b817;
+  --accent-foreground: #120f26;
+  --border: #3a4688;
+  --ring: #f5b817;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --radius-lg: var(--radius);
+  --font-display: 'Unbounded Variable', 'Arial Rounded MT Bold', system-ui, sans-serif;
+  --font-sans: 'Outfit Variable', system-ui, sans-serif;
+  --animate-bob: bob 5s ease-in-out infinite;
+
+  @keyframes bob {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-10px) rotate(3deg); }
+  }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-background text-foreground font-sans antialiased; overflow-x: clip; }
+  h1, h2, h3 { @apply font-display; text-wrap: balance; }
+  :focus-visible { @apply outline-3 outline-offset-4 outline-ring; }
+}
+
+/* shadcn/ui button, as plain classes so the page ships no framework. */
+@utility btn {
+  @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full px-6 text-base font-semibold whitespace-nowrap transition-colors;
+}
+@utility btn-primary {
+  @apply bg-accent text-accent-foreground hover:bg-white;
+}
+@utility btn-outline {
+  @apply border-2 border-foreground/40 bg-background/60 hover:border-foreground hover:bg-background;
+}
+
+.paused .animate-bob { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-bob { animation: none; }
+}
