@@ -12,7 +12,7 @@
   },
   "devDependencies": {
     "@fontsource-variable/outfit": "^5.3.1",
-    "@fontsource/lilita-one": "^5.3.1",
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
     "@tailwindcss/vite": "^4.3.5",
     "tailwindcss": "^4.3.5",
     "vite": "^8.4.6"
