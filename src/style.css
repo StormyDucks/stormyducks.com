@@ -113,6 +113,16 @@
 }
 .nav-link:is(:hover, :focus-visible)::after { clip-path: inset(0); background-position: 22px 0; }
 
+/* Game banners: on small screens the art melts into the banner colour and the
+   title rises over it; on wide screens the title sits in the art's open side. */
+.banner-title { text-shadow: 0 0 18px var(--glow), 0 0 6px var(--glow); }
+@media (width < 64rem) {
+  .banner-art { mask-image: linear-gradient(to bottom, #000 58%, rgb(0 0 0 / 0.55) 80%, transparent); }
+}
+@media (width >= 64rem) {
+  .banner-title { text-shadow: none; }
+}
+
 /* Header: a sticky bar whose lower edge melts into whatever is under it. */
 .site-header::before {
   content: '';
