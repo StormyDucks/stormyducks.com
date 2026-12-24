@@ -1,5 +1,5 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/unbounded';
+@import '@fontsource/lilita-one';
 @import '@fontsource-variable/outfit';
 
 /* shadcn/ui token names, filled with the logo palette. */
@@ -36,7 +36,7 @@
   --color-border: var(--border);
   --color-ring: var(--ring);
   --radius-lg: var(--radius);
-  --font-display: 'Unbounded Variable', 'Arial Rounded MT Bold', system-ui, sans-serif;
+  --font-display: 'Lilita One', 'Arial Rounded MT Bold', system-ui, sans-serif;
   --font-sans: 'Outfit Variable', system-ui, sans-serif;
   --animate-bob: bob 5s ease-in-out infinite;
 
@@ -49,7 +49,7 @@
 @layer base {
   html { scroll-behavior: smooth; }
   body { @apply bg-background text-foreground font-sans antialiased; overflow-x: clip; }
-  h1, h2, h3 { @apply font-display; text-wrap: balance; }
+  h1, h2, h3 { @apply font-display font-normal; text-wrap: balance; }
   :focus-visible { @apply outline-3 outline-offset-4 outline-ring; }
 }
 
