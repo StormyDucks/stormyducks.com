@@ -77,13 +77,6 @@
 .btn-wave:is(:hover, :focus-visible) .duck { transform: translate(-6px, -7px) rotate(-9deg); }
 .btn-wave:is(:hover, :focus-visible) .swell { transform: translateY(-6px); }
 
-.btn-umbrella { width: 202px; height: 94px; color: #fff; }
-.btn-umbrella span { inset: 30px 20px 24px; }
-.btn-umbrella .canopy { transform-origin: 50% 100%; }
-.btn-umbrella:is(:hover, :focus-visible) .canopy { transform: translateY(-5px) scale(1.04); }
-.btn-umbrella:is(:hover, :focus-visible) .drops { transform: translate(-3px, 12px); }
-.btn-umbrella:is(:hover, :focus-visible) .late { transition-delay: 0.08s; }
-
 .btn-cat { width: 312px; height: 106px; color: #2a1408; }
 .btn-cat span { inset: 49px 34px 8px 92px; }
 .btn-cat .tail { transform-origin: 0% 100%; }
@@ -96,8 +89,6 @@
 @media (width < 30rem) {
   .btn-wave { width: 174px; height: 71px; font-size: 0.9375rem; }
   .btn-wave span { inset: 40px 6px 4px; }
-  .btn-umbrella { width: 150px; height: 70px; font-size: 0.9375rem; }
-  .btn-umbrella span { inset: 22px 8px 16px; }
 }
 
 /* A little wave rolls in under the menu link. */
@@ -123,21 +114,40 @@
   .banner-title { text-shadow: none; }
 }
 
-/* Header: a sticky bar whose lower edge melts into whatever is under it. */
-.site-header::before {
+/* The fade under the sticky header, kept apart from the bar so the rain control can sit above it. */
+.header-fade { position: sticky; top: 80px; z-index: 30; height: 0; pointer-events: none; }
+.header-fade::before {
   content: '';
   position: absolute;
-  inset: 0 0 -60px;
+  inset: 0 0 auto;
+  height: 60px;
   background: linear-gradient(
     to bottom,
-    var(--background) 57%,
-    rgb(18 15 38 / 0.82) 66%,
-    rgb(18 15 38 / 0.46) 78%,
-    rgb(18 15 38 / 0.15) 90%,
+    var(--background),
+    rgb(18 15 38 / 0.82) 20%,
+    rgb(18 15 38 / 0.46) 49%,
+    rgb(18 15 38 / 0.15) 77%,
     transparent
   );
-  pointer-events: none;
 }
+
+/* The hero art starts a little below the bar to leave room for the rain control. */
+#hero-art { mask-image: linear-gradient(to bottom, transparent, rgb(0 0 0 / 0.35) 12px, #000 34px); }
+
+.rain-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  height: 2.25rem;
+  margin-left: auto;
+  padding: 0 0.75rem;
+  border-radius: 0.5rem;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.rain-toggle:is(:hover, :focus-visible) { color: var(--foreground); }
 
 /* Footer ocean: seamless 1200px wave tiles slide one tile and repeat, while the duck rides the swell. */
 .wave {

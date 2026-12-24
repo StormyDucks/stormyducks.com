@@ -21,7 +21,7 @@
   <body>
     <a href="#games" class="btn btn-primary fixed top-3 left-3 z-50 -translate-y-24 focus:translate-y-0">Skip to the games</a>
 
-    <header class="site-header sticky top-0 z-40">
+    <header class="sticky top-0 z-40 bg-background">
       <div class="relative mx-auto flex max-w-[1400px] items-center justify-between gap-4 px-4 py-3 sm:px-8">
         <a href="#hero" class="flex min-h-12 items-center gap-3 rounded-lg">
           <img src="./logo.svg" alt="" width="56" height="56" class="size-14" />
@@ -32,8 +32,18 @@
         </nav>
       </div>
     </header>
+    <div class="header-fade" aria-hidden="true"></div>
 
     <main>
+      <div class="relative z-35 mx-auto h-0 max-w-[1400px] px-4 sm:px-8">
+        <button id="rain-toggle" type="button" class="rain-toggle">
+          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+            <path fill="#ee2560" d="M2 13C2 7 6.500 3.500 12 3.500S22 7 22 13C20 11 17 11 15.500 13C14 11 10 11 8.500 13C7 11 4 11 2 13Z" />
+            <path fill="none" stroke="#ee2560" stroke-width="2" stroke-linecap="round" d="M12 12V19.500C12 22 8.500 22 8.500 19.500" />
+          </svg>
+          <span>Pause the rain</span>
+        </button>
+      </div>
       <section
         id="hero"
         class="relative isolate flex min-h-[calc(100svh-80px)] flex-col justify-end overflow-hidden lg:min-h-[max(600px,min(calc(100svh-80px),62vw))] lg:justify-center"
@@ -45,9 +55,9 @@
           height="1024"
           fetchpriority="high"
           alt="A yellow rubber duck riding a storm wave under a giant coral umbrella"
-          class="absolute inset-x-0 top-0 -z-10 h-[56svh] w-full object-cover object-right-top lg:h-full"
+          class="absolute inset-x-0 top-7 -z-10 h-[56svh] w-full object-cover object-right-top lg:h-[calc(100%-1.75rem)]"
         />
-        <div class="absolute inset-x-0 top-[calc(56svh-7rem)] -z-10 h-28 bg-linear-to-b from-transparent to-background lg:hidden"></div>
+        <div class="absolute inset-x-0 top-[calc(56svh-5.25rem)] -z-10 h-28 bg-linear-to-b from-transparent to-background lg:hidden"></div>
         <canvas id="rain" aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 size-full"></canvas>
 
         <div class="mx-auto w-full max-w-[1400px] px-4 pt-[50svh] pb-8 sm:px-8 lg:py-16">
@@ -76,19 +86,6 @@
                 </svg>
                 <span>See our games</span>
               </a>
-              <button id="rain-toggle" type="button" class="art-btn btn-umbrella">
-                <svg viewBox="0 0 224 104" aria-hidden="true">
-                  <g class="drops"><path fill="#7657ff" d="M24 14C20 24 16 28 16 33A8 8 0 0 0 32 33C32 28 28 24 24 14Z" /><path fill="#4a35c8" d="M24 14C28 24 32 28 32 33A8 8 0 0 1 17 36C24 36 26 26 24 14Z" /></g>
-                  <g class="drops late"><path fill="#7657ff" d="M202 8C198 18 194 22 194 27A8 8 0 0 0 210 27C210 22 206 18 202 8Z" /><path fill="#4a35c8" d="M202 8C206 18 210 22 210 27A8 8 0 0 1 195 30C202 30 204 20 202 8Z" /></g>
-                  <g class="canopy">
-                    <path fill="#6a1038" d="M6 84C16 78 200 78 218 84C208 92 176 92 165 90C152 98 124 98 112 91C100 98 72 98 59 90C48 92 16 92 6 84Z" />
-                    <path fill="#d4194f" d="M6 84C8 44 54 18 112 18C170 18 216 44 218 84C208 72 176 72 165 84C154 72 123 72 112 84C101 72 70 72 59 84C48 72 16 72 6 84Z" />
-                    <path fill="#b01547" d="M112 18C76 22 58 48 59 84C48 72 16 72 6 84C8 44 54 18 112 18ZM112 18C148 22 166 48 165 84C154 72 123 72 112 84Z" />
-                    <circle cx="112" cy="15" r="6" fill="#ee2560" />
-                  </g>
-                </svg>
-                <span>Pause the rain</span>
-              </button>
             </div>
           </div>
         </div>
