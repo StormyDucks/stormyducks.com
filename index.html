@@ -21,19 +21,29 @@
   <body>
     <a href="#games" class="btn btn-primary fixed top-3 left-3 z-50 -translate-y-24 focus:translate-y-0">Skip to the games</a>
 
-    <header class="relative z-20 bg-background">
-      <div class="mx-auto flex max-w-[1400px] items-center justify-between gap-4 px-4 py-3 sm:px-8">
+    <header class="sticky top-0 z-40 bg-background">
+      <div class="relative mx-auto flex max-w-[1400px] items-center justify-between gap-4 px-4 py-3 sm:px-8">
         <a href="#hero" class="flex min-h-12 items-center gap-3 rounded-lg">
           <img src="./logo.svg" alt="" width="56" height="56" class="size-14" />
           <span class="font-display text-xl font-extrabold tracking-tight sm:text-2xl">Stormy Ducks</span>
         </a>
         <nav aria-label="Main">
-          <a href="#games" class="inline-flex min-h-12 items-center rounded-lg px-3 font-display text-lg font-bold hover:text-accent">Games</a>
+          <a href="#games" class="inline-flex min-h-12 items-center rounded-lg px-3 nav-link font-display text-lg font-bold">Games</a>
         </nav>
       </div>
     </header>
+    <div class="header-fade" aria-hidden="true"></div>
 
     <main>
+      <div class="relative z-35 mx-auto h-0 max-w-[1400px] px-4 sm:px-8">
+        <button id="rain-toggle" type="button" class="rain-toggle">
+          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+            <path fill="#ee2560" d="M2 13C2 7 6.500 3.500 12 3.500S22 7 22 13C20 11 17 11 15.500 13C14 11 10 11 8.500 13C7 11 4 11 2 13Z" />
+            <path fill="none" stroke="#ee2560" stroke-width="2" stroke-linecap="round" d="M12 12V19.500C12 22 8.500 22 8.500 19.500" />
+          </svg>
+          <span>Pause the rain</span>
+        </button>
+      </div>
       <section
         id="hero"
         class="relative isolate flex min-h-[calc(100svh-80px)] flex-col justify-end overflow-hidden lg:min-h-[max(600px,min(calc(100svh-80px),62vw))] lg:justify-center"
@@ -45,9 +55,9 @@
           height="1024"
           fetchpriority="high"
           alt="A yellow rubber duck riding a storm wave under a giant coral umbrella"
-          class="absolute inset-x-0 top-0 -z-10 h-[56svh] w-full object-cover object-right-top lg:h-full"
+          class="absolute inset-x-0 top-7 -z-10 h-[56svh] w-full object-cover object-right-top lg:h-[calc(100%-1.75rem)]"
         />
-        <div class="absolute inset-x-0 top-[calc(56svh-7rem)] -z-10 h-28 bg-linear-to-b from-transparent to-background lg:hidden"></div>
+        <div class="absolute inset-x-0 top-[calc(56svh-5.25rem)] -z-10 h-28 bg-linear-to-b from-transparent to-background lg:hidden"></div>
         <canvas id="rain" aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 size-full"></canvas>
 
         <div class="mx-auto w-full max-w-[1400px] px-4 pt-[50svh] pb-8 sm:px-8 lg:py-16">
@@ -58,40 +68,93 @@
             <p class="mt-5 max-w-[34ch] text-lg text-muted-foreground lg:text-xl">
               Stormy Duck Studios is a game studio, home of Slash and Style and Lantern Hallows.
             </p>
-            <div class="mt-7 flex flex-wrap gap-3">
-              <a href="#games" class="btn btn-primary">See our games</a>
-              <button id="rain-toggle" type="button" class="btn btn-outline">Pause the rain</button>
+            <div class="mt-4 -ml-1 flex flex-wrap items-end gap-x-2 gap-y-1 sm:gap-x-3 lg:mt-6">
+              <a href="#games" class="art-btn btn-wave">
+                <svg viewBox="0 0 256 104" aria-hidden="true">
+                  <path class="swell" fill="#7657ff" d="M4 60C6 40 24 30 46 34C78 40 92 50 122 42C152 34 170 24 200 32C226 39 252 38 252 58V84H4Z" />
+                  <g class="duck">
+                    <path fill="#f9be1a" d="M172 27C163 32 159 40 161 48C163 56 170 60 180 60H204C216 58 222 48 221 38C220 30 218 24 215 21C213 18 210 19 208 21C204 27 198 29 192 28Z" />
+                    <circle cx="183" cy="17" r="15" fill="#f9be1a" />
+                    <path fill="#e39a0c" d="M190 41C200 43 211 39 215 31C217 43 208 51 198 49C194 48 191 45 190 41Z" />
+                    <path fill="#ee4a5a" d="M162 19C162 16 167 17 170 16C174 13 179 14 183 18C186 19 185 22 183 23C180 29 174 32 170 29C167 28 167 25 166 23C163 23 162 21 162 19Z" />
+                    <path fill="#a81648" d="M169 23C174 24 178 23 182 21C180 26 176 28 173 27C171 27 169 25 169 23Z" />
+                    <circle cx="172" cy="11.500" r="2" fill="#120f26" /><circle cx="185" cy="12" r="2.700" fill="#120f26" />
+                  </g>
+                  <path fill="#4f97ff" d="M4 66C4 52 16 46 34 48C64 51 76 62 106 58C138 54 152 44 184 46C212 48 226 57 240 54C250 52 252 58 252 66V78C252 92 243 100 230 100H26C12 100 4 92 4 78Z" />
+                  <path fill="#9cc6ff" d="M4 66C4 52 16 46 34 48C64 51 76 62 106 58C138 54 152 44 184 46C212 48 226 57 240 54C248 52 251 56 252 62C244 60 238 62 230 61C212 59 204 52 180 51C152 50 138 61 106 63C76 65 62 55 34 53C16 52 8 56 4 66Z" />
+                  <path fill="#2f6fe0" d="M4 80C40 74 66 92 108 90C150 88 176 78 210 84C230 87 244 84 252 78C252 92 243 100 230 100H26C12 100 4 92 4 80Z" />
+                </svg>
+                <span>See our games</span>
+              </a>
             </div>
           </div>
         </div>
       </section>
 
-      <section id="games" aria-label="Games" class="grid lg:grid-cols-2">
-        <article class="flex flex-col bg-[#eb2158] text-background">
-          <img src="./duck-cat.webp" width="900" height="900" loading="lazy" alt="The studio duck dressed up with cat ears and a striped tail" class="mx-auto w-full max-w-[600px]" />
-          <div class="mt-auto px-4 pb-14 sm:px-8 lg:px-12">
-            <h2 class="text-[clamp(2.1rem,4vw,3.8rem)] leading-[1.04]">Slash and Style</h2>
-            <a href="https://www.slashandstyle.com" class="btn mt-6 bg-background text-foreground hover:bg-white hover:text-background">Visit Slash and Style</a>
+      <section id="games" aria-label="Games">
+        <article class="relative isolate flex flex-col bg-[#e8a42e] text-background [--glow:#f3c877] lg:aspect-[1914/822] lg:max-h-[960px] lg:min-h-[480px] lg:w-full lg:justify-center">
+          <img src="./banner-slash-and-style.webp" width="1914" height="822" loading="lazy" alt="A huge smug ginger cat leads a parade of colourful paper cats and kittens past cardboard box towers" class="banner-art aspect-square w-full object-cover object-[54%_50%] sm:aspect-[3/2] sm:object-[80%_50%] lg:absolute lg:inset-0 lg:-z-10 lg:aspect-auto lg:h-full" />
+          <div class="mx-auto w-full max-w-[1400px] relative -mt-22 px-4 pb-8 sm:-mt-32 sm:px-8 lg:mt-0 lg:pb-0">
+            <div class="lg:max-w-[34%]">
+              <h2 class="banner-title text-[clamp(2.6rem,5.6vw,5.6rem)] leading-[1.02]">Slash and Style</h2>
+              <a href="https://www.slashandstyle.com" class="art-btn btn-cat mt-4 lg:mt-6">
+                <svg viewBox="0 0 330 112" aria-hidden="true" stroke="#43230f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+                  <path class="tail" fill="#f0943a" d="M284 88C306 88 312 70 308 50C305 34 306 22 314 18C322 15 326 24 322 30C317 38 325 48 324 66C323 90 306 104 282 104Z" />
+                  <path fill="#f0943a" d="M52 42C120 36 220 36 268 42C292 45 302 60 302 78C302 96 292 106 272 106H56Z" />
+                  <path fill="#c95a1f" stroke="none" d="M122 40H136L130 53ZM160 39H174L168 51ZM198 39H212L206 51ZM236 40H250L246 53ZM300 66L286 71L302 78Z" />
+                  <path fill="#ffe0ac" d="M96 106C96 97 118 97 118 106ZM250 106C250 97 272 97 272 106Z" />
+                  <path class="ears" fill="#f0943a" d="M17 44L18 12C19 8 23 8 26 11L44 29ZM85 44L84 12C83 8 79 8 76 11L58 29Z" />
+                  <path fill="#f4a3a0" stroke="none" d="M23 32L23 18L34 28ZM79 32L79 18L68 28Z" />
+                  <path fill="#f0943a" d="M51 27C76 27 92 42 94 66C96 92 80 106 51 106C22 106 6 92 8 66C10 42 26 27 51 27Z" />
+                  <path fill="#c95a1f" stroke="none" d="M41 29H46L44 41ZM49 28H54L51 43ZM57 29H62L59 41Z" />
+                  <path fill="#ffe0ac" stroke="none" d="M51 70C64 66 76 74 74 88C72 100 62 104.500 51 104.500C40 104.500 30 100 28 88C26 74 38 66 51 70Z" />
+                  <path fill="#fff" stroke-width="2" d="M22 58H45C45 68 40 71 34 71C27 71 22 67 22 58ZM57 58H80C80 67 75 71 68 71C62 71 57 68 57 58Z" />
+                  <circle cx="35" cy="62.500" r="4.500" fill="#43230f" stroke="none" /><circle cx="67" cy="62.500" r="4.500" fill="#43230f" stroke="none" />
+                  <path class="lids" fill="#f0943a" stroke-width="2.500" d="M20 60C22 48 44 48 47 60ZM55 60C58 48 80 48 82 60Z" />
+                  <path fill="#e8788a" stroke-width="2" d="M47 74H55L51 79Z" />
+                  <path fill="none" stroke-width="2.500" d="M51 79C51 87 41 88 39 82M51 79C51 87 61 88 63 82" />
+                  <path fill="none" stroke-width="1.500" d="M20 78L3 75M20 83L4 87M82 78L99 75M82 83L98 87" />
+                </svg>
+                <span>Visit Slash and Style</span>
+              </a>
+            </div>
           </div>
         </article>
 
-        <article class="flex flex-col bg-[#1b265b]">
-          <img src="./duck-lantern.webp" width="900" height="900" loading="lazy" alt="The studio duck in a dark hooded cloak, carrying a glowing lantern" class="mx-auto w-full max-w-[600px]" />
-          <div class="mt-auto px-4 pb-14 sm:px-8 lg:px-12">
-            <h2 class="text-[clamp(2.1rem,4vw,3.8rem)] leading-[1.04]">Lantern Hallows</h2>
-            <p class="mt-6 flex min-h-12 items-center text-lg font-medium text-accent">Not public yet</p>
+        <article class="relative isolate flex flex-col bg-[#0b2430] text-foreground [--glow:#0b2430] lg:aspect-[1914/822] lg:max-h-[960px] lg:min-h-[480px] lg:w-full lg:justify-center">
+          <img src="./banner-lantern-hallows.webp" width="1914" height="822" loading="lazy" alt="Five heroes stand guard before a glowing lantern tower on a stormy night, with a storm cat on a golden cloud above them" class="banner-art aspect-square w-full object-cover object-[78%_50%] sm:aspect-[3/2] sm:object-[88%_50%] lg:absolute lg:inset-0 lg:-z-10 lg:aspect-auto lg:h-full" />
+          <div class="mx-auto w-full max-w-[1400px] relative -mt-22 px-4 pb-8 sm:-mt-32 sm:px-8 lg:mt-0 lg:pb-0">
+            <div class="lg:max-w-[34%]">
+              <h2 class="banner-title text-[clamp(2.6rem,5.6vw,5.6rem)] leading-[1.02]">Lantern Hallows</h2>
+              <p class="mt-5 text-xl font-medium text-accent lg:mt-7">Not public yet</p>
+            </div>
           </div>
         </article>
       </section>
     </main>
 
-    <footer class="bg-background">
-      <div class="mx-auto flex max-w-[1400px] flex-col items-center gap-6 px-4 py-16 text-center sm:px-8">
-        <button id="squeak" type="button" aria-label="Squeak the duck" class="cursor-pointer rounded-full">
-          <img src="./logo.svg" alt="" width="220" height="220" class="animate-bob size-44 lg:size-56" />
+    <footer class="relative isolate overflow-hidden bg-background">
+      <!-- Surface: the duck rides between the middle and front waves. -->
+      <div class="relative h-[25rem] sm:h-[30rem] lg:h-[36rem]">
+        <div class="wave wave-back" aria-hidden="true"></div>
+        <div class="wave wave-mid" aria-hidden="true"></div>
+        <button id="squeak" type="button" aria-label="Squeak the duck" class="absolute -bottom-2.5 left-1/2 size-64 -translate-x-1/2 cursor-pointer rounded-full sm:size-80 lg:size-[26rem]">
+          <img src="./duck-afloat.svg" alt="" width="420" height="420" class="float size-full" />
         </button>
-        <p class="font-display text-2xl font-extrabold tracking-tight lg:text-3xl">Stormy Ducks</p>
-        <p class="text-muted-foreground">© 2026 Stormy Duck Studios LLC</p>
+        <div class="wave wave-front" aria-hidden="true"></div>
+      </div>
+      <!-- Underwater -->
+      <div class="relative bg-[#1a2a78]">
+        <div class="wave wave-current" aria-hidden="true"></div>
+        <div class="wave wave-deep" aria-hidden="true"></div>
+        <span class="bubble left-[14%]" aria-hidden="true"></span>
+        <span class="bubble left-[31%] [animation-delay:-5s] [scale:0.6]" aria-hidden="true"></span>
+        <span class="bubble left-[67%] [animation-delay:-2.5s] [scale:0.75]" aria-hidden="true"></span>
+        <span class="bubble left-[84%] [animation-delay:-7s] [scale:1.2]" aria-hidden="true"></span>
+        <div class="relative mx-auto flex max-w-[1400px] flex-col items-center gap-3 px-4 pt-6 pb-16 text-center sm:px-8 lg:pb-24">
+          <p class="font-display text-4xl font-extrabold tracking-tight lg:text-6xl">Stormy Ducks</p>
+          <p class="text-lg text-[#cdd3ff]">© 2026 Stormy Duck Studios LLC</p>
+        </div>
       </div>
     </footer>
   </body>

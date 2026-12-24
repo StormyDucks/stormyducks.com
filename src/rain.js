@@ -153,8 +153,7 @@ export function startRain(canvas, hero, art, button) {
       last = performance.now()
       frame = requestAnimationFrame(tick)
     }
-    document.documentElement.classList.toggle('paused', paused)
-    button.textContent = paused ? 'Start the rain' : 'Pause the rain'
+    button.querySelector('span').textContent = paused ? 'Start the rain' : 'Pause the rain'
   }
 
   hero.addEventListener('pointermove', (e) => {
@@ -168,6 +167,7 @@ export function startRain(canvas, hero, art, button) {
   hero.addEventListener('pointerleave', () => { pointer.on = false })
   button.addEventListener('click', () => {
     paused = !paused
+    document.documentElement.classList.toggle('sea-still', paused)
     pointer.on = false
     sync()
     draw()

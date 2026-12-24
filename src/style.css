@@ -38,16 +38,10 @@
   --radius-lg: var(--radius);
   --font-display: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, sans-serif;
   --font-sans: 'Outfit Variable', system-ui, sans-serif;
-  --animate-bob: bob 5s ease-in-out infinite;
-
-  @keyframes bob {
-    0%, 100% { transform: translateY(0) rotate(-2deg); }
-    50% { transform: translateY(-10px) rotate(3deg); }
-  }
 }
 
 @layer base {
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
   body { @apply bg-background text-foreground font-sans antialiased; overflow-x: clip; }
   h1, h2, h3 { @apply font-display font-extrabold tracking-tight; text-wrap: balance; }
   :focus-visible { @apply outline-3 outline-offset-4 outline-ring; }
@@ -60,13 +54,149 @@
 @utility btn-primary {
   @apply bg-accent text-accent-foreground hover:bg-white;
 }
-@utility btn-outline {
-  @apply border-2 border-foreground/40 bg-background/60 hover:border-foreground hover:bg-background;
+/* Illustrated buttons: each one is a small flat drawing with its label on top. */
+.art-btn {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  cursor: pointer;
+  border-radius: 1.5rem;
+  font: 700 1.0625rem / 1.2 var(--font-display);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  transition: transform 0.2s ease-out;
+}
+.art-btn svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.art-btn svg * { transform-box: fill-box; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.art-btn span { position: absolute; display: grid; place-items: center; }
+.art-btn:active { transform: translateY(3px); }
+
+.btn-wave { width: 232px; height: 94px; color: #120f26; }
+.btn-wave span { inset: 54px 8px 6px; }
+.btn-wave .duck { transform-origin: 50% 90%; }
+.btn-wave:is(:hover, :focus-visible) .duck { transform: translate(-6px, -7px) rotate(-9deg); }
+.btn-wave:is(:hover, :focus-visible) .swell { transform: translateY(-6px); }
+
+.btn-cat { width: 312px; height: 106px; color: #2a1408; }
+.btn-cat span { inset: 49px 34px 8px 92px; }
+.btn-cat .tail { transform-origin: 0% 100%; }
+.btn-cat .lids { transform-origin: 50% 0%; }
+.btn-cat .ears { transform-origin: 50% 100%; }
+.btn-cat:is(:hover, :focus-visible) .tail { transform: rotate(13deg); }
+.btn-cat:is(:hover, :focus-visible) .lids { transform: scaleY(0.35); }
+.btn-cat:is(:hover, :focus-visible) .ears { transform: translateY(-3px); }
+
+@media (width < 30rem) {
+  .btn-wave { width: 174px; height: 71px; font-size: 0.9375rem; }
+  .btn-wave span { inset: 40px 6px 4px; }
 }
 
-.paused .animate-bob { animation-play-state: paused; }
+/* A little wave rolls in under the menu link. */
+.nav-link { position: relative; }
+.nav-link::after {
+  content: '';
+  position: absolute;
+  inset: auto 0.75rem 4px;
+  height: 7px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='7'%3E%3Cpath d='M0 5C5 5 6 2 11 2S17 5 22 5' fill='none' stroke='%23f5b817' stroke-width='2.500'/%3E%3C/svg%3E") repeat-x;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.3s ease-out, background-position 0.6s ease-out;
+}
+.nav-link:is(:hover, :focus-visible)::after { clip-path: inset(0); background-position: 22px 0; }
+
+/* Game banners: on small screens the art melts into the banner colour and the
+   title rises over it; on wide screens the title sits in the art's open side. */
+.banner-title { text-shadow: 0 0 18px var(--glow), 0 0 6px var(--glow); }
+@media (width < 64rem) {
+  .banner-art { mask-image: linear-gradient(to bottom, #000 58%, rgb(0 0 0 / 0.55) 80%, transparent); }
+}
+@media (width >= 64rem) {
+  .banner-title { text-shadow: none; }
+}
+
+/* The fade under the sticky header, kept apart from the bar so the rain control can sit above it. */
+.header-fade { position: sticky; top: 80px; z-index: 30; height: 0; pointer-events: none; }
+.header-fade::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 60px;
+  background: linear-gradient(
+    to bottom,
+    var(--background),
+    rgb(18 15 38 / 0.82) 20%,
+    rgb(18 15 38 / 0.46) 49%,
+    rgb(18 15 38 / 0.15) 77%,
+    transparent
+  );
+}
+
+/* The hero art starts a little below the bar to leave room for the rain control. */
+#hero-art { mask-image: linear-gradient(to bottom, transparent, rgb(0 0 0 / 0.35) 12px, #000 34px); }
+
+.rain-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  height: 2.25rem;
+  margin-left: auto;
+  padding: 0 0.75rem;
+  border-radius: 0.5rem;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.rain-toggle:is(:hover, :focus-visible) { color: var(--foreground); }
+
+/* Footer ocean: seamless 1200px wave tiles slide one tile and repeat, while the duck rides the swell. */
+.wave {
+  position: absolute;
+  left: 0;
+  width: calc(100% + 1200px);
+  background-repeat: repeat-x;
+  background-position: 0 0;
+  animation: drift var(--lap) linear infinite, heave 6s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+.wave-back { bottom: 0; height: 200px; background-image: url('/wave-back.svg'); --lap: 34s; --heave: 7px; }
+.wave-mid { bottom: -44px; height: 200px; background-image: url('/wave-mid.svg'); --lap: 23s; --heave: -9px; }
+.wave-front { bottom: -96px; height: 220px; background-image: url('/wave-front.svg'); --lap: 15s; --heave: 8px; }
+.wave-current { top: 0; height: 240px; background-image: url('/wave-current.svg'); --lap: 19s; --heave: 4px; }
+.wave-deep { top: 100px; bottom: 0; background-image: url('/wave-deep.svg'); --lap: 42s; --heave: 6px; }
+.wave-deep::after { content: ''; position: absolute; inset: 158px 0 0; background: #131b52; }
+
+.float { transform-origin: 40% 85%; animation: float 7s ease-in-out infinite; }
+.bubble {
+  position: absolute;
+  bottom: 0;
+  width: 18px;
+  height: 18px;
+  border: 2px solid #7f9bff;
+  border-radius: 50%;
+  opacity: 0;
+  animation: bubble 10s linear infinite;
+}
+
+/* The current runs to the right, so the duck, facing left, seems to paddle into it. */
+@keyframes drift { from { transform: translateX(-1200px); } to { transform: translateX(0); } }
+@keyframes heave { from { translate: 0 0; } to { translate: 0 var(--heave); } }
+@keyframes float {
+  0%, 100% { transform: translate(-6px, 6px) rotate(-3deg); }
+  25% { transform: translate(0, -6px) rotate(0.5deg); }
+  50% { transform: translate(6px, 4px) rotate(3deg); }
+  75% { transform: translate(0, -4px) rotate(-0.5deg); }
+}
+@keyframes bubble {
+  0% { transform: translate(0, 0); opacity: 0; }
+  12%, 80% { opacity: 0.7; }
+  50% { transform: translate(10px, -110px); }
+  100% { transform: translate(-4px, -220px); opacity: 0; }
+}
+
+/* The sea always starts moving; pausing the rain stops it too. */
+.sea-still :is(.wave, .float, .bubble) { animation-play-state: paused; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .animate-bob { animation: none; }
 }
