@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Stormy Duck Studios</title>
+    <meta name="description" content="Stormy Duck Studios is a game studio. Home of Slash and Style and Lantern Hallows." />
+    <meta name="theme-color" content="#120f26" />
+    <link rel="canonical" href="https://www.stormyducks.com/" />
+    <link rel="icon" href="./logo.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Stormy Duck Studios" />
+    <meta property="og:description" content="Home of Slash and Style and Lantern Hallows." />
+    <meta property="og:url" content="https://www.stormyducks.com/" />
+    <meta property="og:image" content="https://www.stormyducks.com/og.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" as="image" href="./hero.webp" />
+    <script type="module" src="./src/main.js"></script>
+  </head>
+  <body>
+    <a href="#games" class="btn btn-primary fixed top-3 left-3 z-50 -translate-y-24 focus:translate-y-0">Skip to the games</a>
+
+    <header class="relative z-20 bg-background">
+      <div class="mx-auto flex max-w-[1400px] items-center justify-between gap-4 px-4 py-3 sm:px-8">
+        <a href="#hero" class="flex min-h-12 items-center gap-3 rounded-lg">
+          <img src="./logo.svg" alt="" width="56" height="56" class="size-14" />
+          <span class="font-display text-xl font-extrabold tracking-tight sm:text-2xl">Stormy Ducks</span>
+        </a>
+        <nav aria-label="Main">
+          <a href="#games" class="inline-flex min-h-12 items-center rounded-lg px-3 font-display text-lg font-bold hover:text-accent">Games</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section
+        id="hero"
+        class="relative isolate flex min-h-[calc(100svh-80px)] flex-col justify-end overflow-hidden lg:min-h-[max(600px,min(calc(100svh-80px),62vw))] lg:justify-center"
+      >
+        <img
+          id="hero-art"
+          src="./hero.webp"
+          width="1536"
+          height="1024"
+          fetchpriority="high"
+          alt="A yellow rubber duck riding a storm wave under a giant coral umbrella"
+          class="absolute inset-x-0 top-0 -z-10 h-[56svh] w-full object-cover object-right-top lg:h-full"
+        />
+        <div class="absolute inset-x-0 top-[calc(56svh-7rem)] -z-10 h-28 bg-linear-to-b from-transparent to-background lg:hidden"></div>
+        <canvas id="rain" aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 size-full"></canvas>
+
+        <div class="mx-auto w-full max-w-[1400px] px-4 pt-[50svh] pb-8 sm:px-8 lg:py-16">
+          <div class="lg:max-w-[46%]">
+            <h1 class="text-[clamp(2.5rem,5.2vw,5.2rem)] leading-[1.04]">
+              Games that float in any storm
+            </h1>
+            <p class="mt-5 max-w-[34ch] text-lg text-muted-foreground lg:text-xl">
+              Stormy Duck Studios is a game studio, home of Slash and Style and Lantern Hallows.
+            </p>
+            <div class="mt-7 flex flex-wrap gap-3">
+              <a href="#games" class="btn btn-primary">See our games</a>
+              <button id="rain-toggle" type="button" class="btn btn-outline">Pause the rain</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="games" aria-label="Games" class="grid lg:grid-cols-2">
+        <article class="flex flex-col bg-[#eb2158] text-background">
+          <img src="./duck-cat.webp" width="900" height="900" loading="lazy" alt="The studio duck dressed up with cat ears and a striped tail" class="mx-auto w-full max-w-[600px]" />
+          <div class="mt-auto px-4 pb-14 sm:px-8 lg:px-12">
+            <h2 class="text-[clamp(2.1rem,4vw,3.8rem)] leading-[1.04]">Slash and Style</h2>
+            <a href="https://www.slashandstyle.com" class="btn mt-6 bg-background text-foreground hover:bg-white hover:text-background">Visit Slash and Style</a>
+          </div>
+        </article>
+
+        <article class="flex flex-col bg-[#1b265b]">
+          <img src="./duck-lantern.webp" width="900" height="900" loading="lazy" alt="The studio duck in a dark hooded cloak, carrying a glowing lantern" class="mx-auto w-full max-w-[600px]" />
+          <div class="mt-auto px-4 pb-14 sm:px-8 lg:px-12">
+            <h2 class="text-[clamp(2.1rem,4vw,3.8rem)] leading-[1.04]">Lantern Hallows</h2>
+            <p class="mt-6 flex min-h-12 items-center text-lg font-medium text-accent">Not public yet</p>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="bg-background">
+      <div class="mx-auto flex max-w-[1400px] flex-col items-center gap-6 px-4 py-16 text-center sm:px-8">
+        <button id="squeak" type="button" aria-label="Squeak the duck" class="cursor-pointer rounded-full">
+          <img src="./logo.svg" alt="" width="220" height="220" class="animate-bob size-44 lg:size-56" />
+        </button>
+        <p class="font-display text-2xl font-extrabold tracking-tight lg:text-3xl">Stormy Ducks</p>
+        <p class="text-muted-foreground">© 2026 Stormy Duck Studios LLC</p>
+      </div>
+    </footer>
+  </body>
+</html>
