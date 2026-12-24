@@ -21,14 +21,14 @@
   <body>
     <a href="#games" class="btn btn-primary fixed top-3 left-3 z-50 -translate-y-24 focus:translate-y-0">Skip to the games</a>
 
-    <header class="pointer-events-none fixed inset-x-0 top-3 z-40 px-3 sm:top-4 sm:px-6">
-      <div class="glass pointer-events-auto mx-auto flex max-w-[1368px] items-center justify-between gap-4 rounded-full py-2 pr-3 pl-2">
-        <a href="#hero" class="flex min-h-12 items-center gap-3 rounded-full pr-3">
-          <img src="./logo.svg" alt="" width="52" height="52" class="size-13" />
+    <header class="site-header sticky top-0 z-40">
+      <div class="relative mx-auto flex max-w-[1400px] items-center justify-between gap-4 px-4 py-3 sm:px-8">
+        <a href="#hero" class="flex min-h-12 items-center gap-3 rounded-lg">
+          <img src="./logo.svg" alt="" width="56" height="56" class="size-14" />
           <span class="font-display text-xl font-extrabold tracking-tight sm:text-2xl">Stormy Ducks</span>
         </a>
         <nav aria-label="Main">
-          <a href="#games" class="inline-flex min-h-12 items-center rounded-full px-5 font-display text-lg font-bold transition-colors hover:bg-foreground/15">Games</a>
+          <a href="#games" class="inline-flex min-h-12 items-center rounded-lg px-3 font-display text-lg font-bold hover:text-accent">Games</a>
         </nav>
       </div>
     </header>
@@ -36,7 +36,7 @@
     <main>
       <section
         id="hero"
-        class="relative isolate flex min-h-svh flex-col justify-end overflow-hidden lg:min-h-[max(660px,min(100svh,64vw))] lg:justify-center"
+        class="relative isolate flex min-h-[calc(100svh-80px)] flex-col justify-end overflow-hidden lg:min-h-[max(600px,min(calc(100svh-80px),62vw))] lg:justify-center"
       >
         <img
           id="hero-art"
@@ -45,13 +45,12 @@
           height="1024"
           fetchpriority="high"
           alt="A yellow rubber duck riding a storm wave under a giant coral umbrella"
-          class="absolute inset-x-0 top-0 -z-10 h-[62svh] w-full object-cover object-right-top lg:h-full"
+          class="absolute inset-x-0 top-0 -z-10 h-[56svh] w-full object-cover object-right-top lg:h-full"
         />
-        <div class="absolute inset-x-0 top-[calc(62svh-7rem)] -z-10 h-28 bg-linear-to-b from-transparent to-background lg:hidden"></div>
+        <div class="absolute inset-x-0 top-[calc(56svh-7rem)] -z-10 h-28 bg-linear-to-b from-transparent to-background lg:hidden"></div>
         <canvas id="rain" aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 size-full"></canvas>
-        <div class="absolute inset-x-0 top-0 -z-10 h-40 bg-linear-to-b from-background/80 to-transparent"></div>
 
-        <div class="mx-auto w-full max-w-[1400px] px-4 pt-[56svh] pb-8 sm:px-8 lg:py-16">
+        <div class="mx-auto w-full max-w-[1400px] px-4 pt-[50svh] pb-8 sm:px-8 lg:py-16">
           <div class="lg:max-w-[46%]">
             <h1 class="text-[clamp(2.5rem,5.2vw,5.2rem)] leading-[1.04]">
               Games that float in any storm
@@ -102,6 +101,7 @@
       </div>
       <!-- Underwater -->
       <div class="relative bg-[#1a2a78]">
+        <div class="wave wave-current" aria-hidden="true"></div>
         <div class="wave wave-deep" aria-hidden="true"></div>
         <span class="bubble left-[14%]" aria-hidden="true"></span>
         <span class="bubble left-[31%] [animation-delay:-5s] [scale:0.6]" aria-hidden="true"></span>

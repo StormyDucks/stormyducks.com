@@ -41,7 +41,7 @@
 }
 
 @layer base {
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
   body { @apply bg-background text-foreground font-sans antialiased; overflow-x: clip; }
   h1, h2, h3 { @apply font-display font-extrabold tracking-tight; text-wrap: balance; }
   :focus-visible { @apply outline-3 outline-offset-4 outline-ring; }
@@ -58,35 +58,37 @@
   @apply border-2 border-foreground/40 bg-background/60 hover:border-foreground hover:bg-background;
 }
 
-/* Header: a clear glass pill that bends and brightens whatever scrolls under it. */
-.glass {
-  background: linear-gradient(180deg, rgb(255 255 255 / 0.13), rgb(255 255 255 / 0.02) 55%, rgb(255 255 255 / 0.09)), rgb(18 15 38 / 0.52);
-  backdrop-filter: blur(16px) saturate(1.8) brightness(0.9);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.42),
-    inset 0 -1px 0 rgb(255 255 255 / 0.16),
-    inset 0 0 0 1px rgb(255 255 255 / 0.1),
-    inset 0 10px 18px -12px rgb(255 255 255 / 0.4),
-    0 12px 34px -10px rgb(6 4 20 / 0.6);
-}
-@media (prefers-reduced-transparency: reduce) {
-  .glass { background: var(--background); backdrop-filter: none; }
+/* Header: a sticky bar whose lower edge melts into whatever is under it. */
+.site-header::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 -60px;
+  background: linear-gradient(
+    to bottom,
+    var(--background) 57%,
+    rgb(18 15 38 / 0.82) 66%,
+    rgb(18 15 38 / 0.46) 78%,
+    rgb(18 15 38 / 0.15) 90%,
+    transparent
+  );
+  pointer-events: none;
 }
 
-/* Footer ocean: wave tiles 1200px wide slide one tile and repeat, while the duck rides the swell. */
+/* Footer ocean: seamless 1200px wave tiles slide one tile and repeat, while the duck rides the swell. */
 .wave {
   position: absolute;
   left: 0;
   width: calc(100% + 1200px);
   background-repeat: repeat-x;
   background-position: 0 0;
-  animation: drift 40s linear infinite;
+  animation: drift var(--lap) linear infinite, heave 6s ease-in-out infinite alternate;
   pointer-events: none;
 }
-.wave-back { bottom: 0; height: 200px; background-image: url('/wave-back.svg'); animation-duration: 64s; animation-direction: reverse; }
-.wave-mid { bottom: -44px; height: 200px; background-image: url('/wave-mid.svg'); animation-duration: 44s; }
-.wave-front { bottom: -96px; height: 220px; background-image: url('/wave-front.svg'); animation-duration: 30s; }
-.wave-deep { top: 100px; bottom: 0; background-image: url('/wave-deep.svg'); animation-duration: 70s; animation-direction: reverse; }
+.wave-back { bottom: 0; height: 200px; background-image: url('/wave-back.svg'); --lap: 34s; --heave: 7px; }
+.wave-mid { bottom: -44px; height: 200px; background-image: url('/wave-mid.svg'); --lap: 23s; --heave: -9px; }
+.wave-front { bottom: -96px; height: 220px; background-image: url('/wave-front.svg'); --lap: 15s; --heave: 8px; }
+.wave-current { top: 0; height: 240px; background-image: url('/wave-current.svg'); --lap: 19s; --heave: 4px; }
+.wave-deep { top: 100px; bottom: 0; background-image: url('/wave-deep.svg'); --lap: 42s; --heave: 6px; }
 .wave-deep::after { content: ''; position: absolute; inset: 158px 0 0; background: #131b52; }
 
 .float { transform-origin: 40% 85%; animation: float 7s ease-in-out infinite; }
@@ -101,7 +103,9 @@
   animation: bubble 10s linear infinite;
 }
 
-@keyframes drift { to { transform: translateX(-1200px); } }
+/* The current runs to the right, so the duck, facing left, seems to paddle into it. */
+@keyframes drift { from { transform: translateX(-1200px); } to { transform: translateX(0); } }
+@keyframes heave { from { translate: 0 0; } to { translate: 0 var(--heave); } }
 @keyframes float {
   0%, 100% { transform: translate(-6px, 6px) rotate(-3deg); }
   25% { transform: translate(0, -6px) rotate(0.5deg); }
@@ -115,8 +119,8 @@
   100% { transform: translate(-4px, -220px); opacity: 0; }
 }
 
-/* The rain button also stops and starts the sea; it begins stopped when the system asks for less motion. */
-.paused :is(.wave, .float, .bubble) { animation-play-state: paused; }
+/* The sea always starts moving; pausing the rain stops it too. */
+.sea-still :is(.wave, .float, .bubble) { animation-play-state: paused; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
